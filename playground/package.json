@@ -6,12 +6,8 @@
   "scripts": {
     "dev": "tauri dev",
     "build": "tauri build",
-    "dev:tauri": "bun-tasks dev:web ::: dev:script",
-    "build:tauri": "bun-tasks build:web ::: build:script",
-    "dev:web": "remix vite:dev",
-    "dev:script": "vite --config vite.script.config.ts",
-    "build:web": "remix vite:build",
-    "build:script": "vite build --config vite.script.config.ts",
+    "dev:fuse": "fuse dev",
+    "build:fuse": "fuse build",
     "lint": "biome check && eslint src",
     "fix": "biome check --fix && eslint src --fix",
     "test": "vitest"

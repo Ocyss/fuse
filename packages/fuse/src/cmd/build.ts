@@ -1,4 +1,4 @@
-import { loadConfig } from "./config";
+import { loadConfig } from "../config";
 
 export async function createBuildCommand() {
     const _resolved = await loadConfig();
