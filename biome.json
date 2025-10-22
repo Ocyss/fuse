@@ -1,5 +1,6 @@
 {
-  "$schema": "https://biomejs.dev/schemas/2.1.1/schema.json",
+  "$schema": "https://biomejs.dev/schemas/2.2.6/schema.json",
+  "root": false,
   "vcs": {
     "enabled": false,
     "clientKind": "git",
@@ -14,9 +15,12 @@
       "./*.ts",
       "./*.mts",
       "./*.mjs",
-      "!src-tauri/**"
+      "!src-tauri"
     ],
-    "experimentalScannerIgnores": ["dist/", "src-tauri/"]
+    "experimentalScannerIgnores": [
+      "dist/",
+      "src-tauri/"
+    ]
   },
   "formatter": {
     "enabled": true,
@@ -48,7 +52,9 @@
         "useComponentExportOnlyModules": {
           "level": "error",
           "options": {
-            "allowExportNames": ["metadata"]
+            "allowExportNames": [
+              "metadata"
+            ]
           }
         }
       },
