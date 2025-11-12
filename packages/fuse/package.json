@@ -2,19 +2,41 @@
   "name": "fuse",
   "private": true,
   "version": "0.0.1",
-  "type": "module",
   "main": "dist/index.js",
   "bin": {
     "fuse": "dist/index.js"
   },
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
   "scripts": {
-    "dev": "vite",
-    "build": "vite build"
+    "build": "rslib build",
+    "dev": "rslib build --watch",
+    "test": "rstest"
   },
   "dependencies": {
-    "@rslib/core": "^0.16.0",
+    "@tailwindcss/vite": "^4.1.16",
+    "@tanstack/react-router": "^1.134.18",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
     "tailwindcss": "^4.1.15",
     "typescript": "~5.9.3",
-    "vite": "^7.1.11"
-  }
+    "vite": "npm:rolldown-vite@latest",
+    "vite-tsconfig-paths": "^5.1.4"
+  },
+  "devDependencies": {
+    "@rslib/core": "^0.16.0",
+    "@rstest/core": "^0.5.2",
+    "@types/node": "^22.18.11",
+    "typescript": "^5.9.3"
+  },
+  "peerDependencies": {}
 }

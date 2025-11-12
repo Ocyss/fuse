@@ -5,7 +5,7 @@
   "identifier": "com.tauri.dev",
   "build": {
     "beforeDevCommand": "bun run dev:fuse",
-    "devUrl": "http://localhost:5173",
+    "devUrl": "http://127.0.0.1:10265",
     "beforeBuildCommand": "bun run build:fuse",
     "frontendDist": "../build/client"
   },

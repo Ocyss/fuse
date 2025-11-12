@@ -32,27 +32,6 @@ export const stringifyFunction = <T extends (...args: any[]) => any>(
 };
 
 
-export const serverInjectFn = (entrySrc: string) => {
-    const key = `__monkeyWindow-${new URL(entrySrc).origin}`;
-    // @ts-expect-error document[key] is not typed
-    document[key] = window;
-
-    const script = document.createElement("script");
-    script.type = "module";
-    // @ts-expect-error use chrome trustedTypes, see #205
-    if (window.trustedTypes) {
-        // @ts-expect-error window.trustedTypes is not typed
-        // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-member-access
-        const policy = window.trustedTypes.createPolicy(key, {
-            createScriptURL: (input: unknown) => input,
-        });
-        // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-member-access
-        script.src = policy.createScriptURL(entrySrc);
-    } else {
-        script.src = entrySrc;
-    }
-    document.head.append(script);
-};
 
 
 export const serverFactory = (): Plugin => {

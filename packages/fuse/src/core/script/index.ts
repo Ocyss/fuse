@@ -44,9 +44,16 @@ export function yuseVitePlugin(): Plugin {
 
 export function genScriptViteConfig(config: Required<FuseConfig>): InlineConfig {
     return {
-        root: config.srcDir,
+        root: config.root,
         configFile: false,
         configLoader: 'bundle',
         plugins: [yuseVitePlugin()],
+        server: {
+            port: 10255,
+            strictPort: true,
+            watch: {
+                ignored: ["src-tauri"]
+            }
+        },
     };
 }

@@ -22,11 +22,16 @@
       "@/*": [
         "./src/*"
       ]
-    }
+    },
+    "types": [
+      "vite/client"
+    ]
   },
   "include": [
     "src/**/*.ts",
     "src/**/*.tsx",
+    "fuse.config.ts",
+    "eslint.config.ts",
   ],
   "exclude": [
     "node_modules"

@@ -22,8 +22,9 @@ export async function loadConfig(): Promise<Required<FuseConfig>> {
         config?: FuseConfig;
     };
     const userConfig = mod.default ?? mod.config;
-    if (!userConfig) {
-        throw new Error("Config file must export default defineFuseConfig");
+    if (userConfig) {
+        userConfig.root = userConfig.root && resolve(process.cwd(), userConfig.root);
+        userConfig.srcDir = userConfig.srcDir && resolve(process.cwd(), userConfig.srcDir);
     }
     return {
         root: process.cwd(),

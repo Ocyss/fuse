@@ -3,9 +3,9 @@ use std::sync::atomic::{AtomicBool, Ordering};
 use std::time::{SystemTime, UNIX_EPOCH};
 
 use tauri::{
-  Listener as _, LogicalPosition, LogicalSize, Manager as _, WebviewUrl,
   menu::{Menu, MenuItem},
   tray::{MouseButton, MouseButtonState, TrayIconBuilder, TrayIconEvent},
+  Listener as _, LogicalPosition, LogicalSize, Manager as _, WebviewUrl,
 };
 
 #[tauri::command]
@@ -15,7 +15,7 @@ fn greet() -> String {
   format!("Hello world from Rust! Current epoch: {epoch_ms}")
 }
 
-const JS_CODE: &str = include_str!("../../build/script/inject.user.js");
+// const JS_CODE: &str = include_str!("../../../build/script/inject.user.js");
 
 pub(crate) const WIDTH: f64 = 1300.;
 pub(crate) const HEIGHT: f64 = 900.;
@@ -89,7 +89,7 @@ pub fn run() {
           WebviewUrl::External("https://www.douyin.com".parse().unwrap()),
         )
         // .initialization_script_for_all_frames(JS_CODE)
-        .initialization_script(JS_CODE),
+        // .initialization_script(JS_CODE),
         LogicalPosition::new(0., NAV_HEIGHT),
         LogicalSize::new(WIDTH - ACTION_WIDTH, HEIGHT - NAV_HEIGHT),
       )?;
