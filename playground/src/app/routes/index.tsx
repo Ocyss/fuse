@@ -1,13 +1,8 @@
 import { Button } from "@heroui/react";
-import { createFileRoute } from "@tanstack/react-router";
 import { invoke } from "@tauri-apps/api/core";
 import { useCallback, useState } from "react";
 
-export const Route = createFileRoute("/")({
-	component: HomeComponent,
-});
-
-function HomeComponent() {
+export default function HomeComponent() {
 	const [greeted, setGreeted] = useState<string | null>(null);
 	const _greet = useCallback((): void => {
 		invoke<string>("greet")

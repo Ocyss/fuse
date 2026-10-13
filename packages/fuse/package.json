@@ -25,10 +25,12 @@
   "dependencies": {
     "@tailwindcss/vite": "^4.1.16",
     "@tanstack/react-router": "^1.134.18",
+    "@vinxi/react": "^0.2.5",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "tailwindcss": "^4.1.15",
     "typescript": "~5.9.3",
+    "vinxi": "^0.5.8",
     "vite": "npm:rolldown-vite@latest",
     "vite-tsconfig-paths": "^5.1.4"
   },
